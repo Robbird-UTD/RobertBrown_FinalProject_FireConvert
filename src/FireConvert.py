@@ -27,12 +27,10 @@ OGVideo = glob.glob(os.path.join(OriginalFiles, "*.mp4"))[0]
 def main():
     TransAffect = input("What Style Transparency?: ")
     GreenOrTransp = "Fih"
-    print(TransAffect)
     if TransAffect == "Green":
         GreenOrTransp = "Green"
     else:
         GreenOrTransp = "Fih"
-    print(GreenOrTransp)
     ExportFrames(OGVideo, NewFrames)
     StyleChoice = int(input("What Style?: "))
     TransChoice = int(input("What is the transparency threshold?: ") )
@@ -87,7 +85,6 @@ def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S
     if CheckEmpty(OutputDir): return
 
     folder = Path(InputDir)
-    print(GreenOrTrans)
 
 
     for item in folder.iterdir():
