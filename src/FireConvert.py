@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image
 
 #Variables
-GreenOrTrans = False
+
 #EmptyVariables
 FPSVary = 24
 #Directories
@@ -26,8 +26,9 @@ OGVideo = glob.glob(os.path.join(OriginalFiles, "*.mp4"))[0]
 
 def main():
     TransAffect = input("What Style Transparency?: ").capitalize
+    GreenOrTransp = False
     if TransAffect == "True" or TransAffect == "Green":
-        GreenOrTrans = True
+        GreenOrTransp = True
     ExportFrames(OGVideo, NewFrames)
     StyleChoice = int(input("What Style?: "))
     TransChoice = int(input("What is the transparency threshold?: ") )
@@ -35,7 +36,7 @@ def main():
         TransChoice = 40
         print("Too High! Set to default")
     if StyleChoice == 1:
-        EditFrames(NewFrames, EditedFrames, StyleChoice, Trans=TransChoice)
+        EditFrames(NewFrames, EditedFrames, StyleChoice, Trans=TransChoice, GreenOrTrans=GreenOrTransp)
     elif StyleChoice == 3:
         Inp1 = int(input("Grey Threshold?: "))
         if Inp1 >= 255: Inp1 = 254
@@ -77,7 +78,7 @@ def ExportFrames(Video, OutputDir):
     Clip.write_images_sequence(OutputPattern)
     Clip.close
     
-def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S2Num=180):
+def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S2Num=180, GreenOrTrans=True):
     
     if CheckEmpty(OutputDir): return
 
