@@ -100,7 +100,11 @@ def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S
 
         
         Tranparent = Brightness <= Trans
-        Array[Tranparent] = [0, 255, 0, 255]
+        
+        if GreenOrTrans == True:
+            Array[Tranparent] = [0, 255, 0, 255]
+        else:
+            Array[Tranparent] = [0, 0, 0, 0]
 
         if Style == 1:
             Style1 = Brightness > Trans
