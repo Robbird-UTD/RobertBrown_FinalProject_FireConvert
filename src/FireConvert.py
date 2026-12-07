@@ -25,10 +25,14 @@ OGVideo = glob.glob(os.path.join(OriginalFiles, "*.mp4"))[0]
 
 
 def main():
-    TransAffect = input("What Style Transparency?: ").capitalize
-    GreenOrTransp = False
-    if TransAffect == "True" or TransAffect == "Green":
-        GreenOrTransp = True
+    TransAffect = input("What Style Transparency?: ")
+    GreenOrTransp = "Fih"
+    print(TransAffect)
+    if TransAffect == "Green":
+        GreenOrTransp = "Green"
+    else:
+        GreenOrTransp = "Fih"
+    print(GreenOrTransp)
     ExportFrames(OGVideo, NewFrames)
     StyleChoice = int(input("What Style?: "))
     TransChoice = int(input("What is the transparency threshold?: ") )
@@ -78,11 +82,12 @@ def ExportFrames(Video, OutputDir):
     Clip.write_images_sequence(OutputPattern)
     Clip.close
     
-def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S2Num=180, GreenOrTrans=True):
+def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S2Num=180, GreenOrTrans="Green"):
     
     if CheckEmpty(OutputDir): return
 
     folder = Path(InputDir)
+    print(GreenOrTrans)
 
 
     for item in folder.iterdir():
@@ -93,7 +98,7 @@ def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S
         Height, Width = OGImage.shape[:2]
 
         Array = numpy.zeros((Height, Width, 4), dtype=numpy.uint8)
-        if GreenOrTrans == True:
+        if GreenOrTrans == "Green":
             Array[:, :] = [0, 255, 0, 255]
         else:
             Array[:, :] = [0, 0, 0, 0]
@@ -101,7 +106,7 @@ def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S
         
         Tranparent = Brightness <= Trans
         
-        if GreenOrTrans == True:
+        if GreenOrTrans == "Green":
             Array[Tranparent] = [0, 255, 0, 255]
         else:
             Array[Tranparent] = [0, 0, 0, 0]
