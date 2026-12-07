@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image
 
 #Variables
-
+GreenOrTrans = False
 #EmptyVariables
 FPSVary = 24
 #Directories
@@ -25,6 +25,9 @@ OGVideo = glob.glob(os.path.join(OriginalFiles, "*.mp4"))[0]
 
 
 def main():
+    TransAffect = input("What Style Transparency?: ").capitalize
+    if TransAffect == "True" or TransAffect == "Green":
+        GreenOrTrans = True
     ExportFrames(OGVideo, NewFrames)
     StyleChoice = int(input("What Style?: "))
     TransChoice = int(input("What is the transparency threshold?: ") )
@@ -89,8 +92,12 @@ def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S
         Height, Width = OGImage.shape[:2]
 
         Array = numpy.zeros((Height, Width, 4), dtype=numpy.uint8)
-        Array[:, :] = [0, 255, 0, 255]
+        if GreenOrTrans == True:
+            Array[:, :] = [0, 255, 0, 255]
+        else:
+            Array[:, :] = [0, 0, 0, 0]
 
+        
         Tranparent = Brightness <= Trans
         Array[Tranparent] = [0, 255, 0, 255]
 
@@ -116,7 +123,7 @@ def EditFrames(InputDir, OutputDir, Style=2, Trans=40, S3LNum=150, S3HNum=230, S
         cv2.imwrite(OutputPath, Array)
 
 def TurnIntoVideo(InputDir, OutputDir, FPS):
-
+    
     OutputPath = os.path.join(OutputDir, "OutputVideo.mp4")
     Clip = ImageSequenceClip(InputDir, fps=FPS)
     Clip.write_videofile(OutputPath, codec="libx264")
